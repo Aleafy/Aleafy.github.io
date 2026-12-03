@@ -19,8 +19,8 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=41">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=33">
-  <script src="assets/js/homepage.js?v=11" defer></script>
+  <link rel="stylesheet" href="assets/css/homepage.css?v=34">
+  <script src="assets/js/homepage.js?v=12" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
 <body>
@@ -84,21 +84,48 @@ redirect_from:
     <section id="news" class="section news-section" aria-labelledby="news-heading">
       <span id="-news" class="legacy-anchor" aria-hidden="true"></span>
       <h2 id="news-heading">News</h2>
-      <ul class="news-list">
-        <li><time datetime="2026-12">Dec 2026</time><span>The <a href="https://morphi-ai.github.io/world-engine/"><strong>MoRA-World</strong> project page</a> is now live.</span></li>
-        <li><time datetime="2026-09">Sep 2026</time><span><strong>GPT-Policy</strong> was released: in-context robot learning with VLM agents.</span></li>
-        <li><time datetime="2026-02">Feb 2026</time><span><strong>V-RGBX</strong> was accepted by <strong>CVPR 2026</strong>.</span></li>
-        <li><time datetime="2026-01">Jan 2026</time><span><strong>GPT4Scene</strong> was accepted by <strong>ICLR 2026</strong>.</span></li>
-        <li><time datetime="2025-07">Jul 2025</time><span><strong>GPT4Point++</strong> was accepted by <strong>IEEE TPAMI</strong>.</span></li>
+      <ul class="news-list" role="list" tabindex="0" aria-labelledby="news-heading">
+        <li>
+          <time datetime="2026-12">2026.12</time>
+          <span>The <a href="https://morphi-ai.github.io/world-engine/">MoRA-World project page</a> is live. I’m a <strong>core contributor</strong> to this world model, which turns simulated robot movements into video for training and evaluating robot policies.</span>
+        </li>
+        <li>
+          <time datetime="2026-09">2026.09</time>
+          <span>We released <a href="https://cheng-haha.github.io/GPT-Policy/">GPT-Policy</a>, a vision-language agent that learns robot tasks from context. In one-shot tests across ten RoboDojo tasks, it succeeded in <strong>36 of 50 trials</strong>.</span>
+        </li>
+        <li>
+          <time datetime="2026-02">2026.02</time>
+          <span><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_V-RGBX_Video_Editing_with_Accurate_Controls_over_Intrinsic_Properties_CVPR_2026_paper.html">CVPR 2026</a> accepted my first-author paper, <a href="https://aleafy.github.io/vrgbx/">V-RGBX</a>. Edit a material or shadow in one frame, and the change follows the scene through the video.</span>
+        </li>
+        <li>
+          <time datetime="2026-01">2026.01</time>
+          <span>Our <a href="https://gpt4scene.github.io/">GPT4Scene</a> paper was accepted at <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fef126561bbf9d4467dbb8d27334b8fe-Abstract-Conference.html">ICLR 2026</a>. It labels the same objects in video frames and a bird’s-eye view so vision-language models can reason about their 3D layout.</span>
+        </li>
+        <li>
+          <time datetime="2025-07">2025.07</time>
+          <span>IEEE TPAMI accepted <a href="https://doi.org/10.1109/TPAMI.2025.3597938">GPT4Point++</a>. It learns to interpret and generate 3D point clouds in one training stage, simplifying our earlier two-stage method.</span>
+        </li>
+        <li>
+          <time datetime="2025-01">2025.01</time>
+          <span>We released <a href="https://aleafy.github.io/relightvid/">RelightVid</a>. A text prompt or an HDR lighting map can turn noon into golden hour across a video while keeping the lighting consistent from frame to frame.</span>
+        </li>
+        <li>
+          <time datetime="2024-09">2024.09</time>
+          <span><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/b3b55c366d641c07180c40e4f978f311-Abstract-Conference.html">NeurIPS 2024</a> accepted <a href="https://sunzey.github.io/Make-it-Real/">Make-it-Real</a>, our method for assigning materials to individual parts of a 3D object so each surface responds realistically to light.</span>
+        </li>
+        <li>
+          <time datetime="2024-04">2024.04</time>
+          <span><a href="https://gpt4point.github.io/">GPT4Point</a> was selected as a <a href="https://cvpr.thecvf.com/Conferences/2024/AcceptedPapers">CVPR 2024 Highlight</a>. It can describe a 3D point cloud, answer questions about its shape, and guide 3D generation.</span>
+        </li>
+        <li>
+          <time datetime="2024-03">2024.03</time>
+          <span>I shared first authorship on two papers accepted at CVPR 2024. <a href="https://aleafy.github.io/alpha-clip/">Alpha-CLIP</a> lets users direct CLIP’s attention to a chosen image region, and <a href="https://gpt4point.github.io/">GPT4Point</a> connects language with 3D geometry.</span>
+        </li>
+        <li>
+          <time datetime="2023-09">2023.09</time>
+          <span>I started my Ph.D. in Computer Science and Artificial Intelligence at <a href="#education">Fudan University</a>, advised by <a href="https://www.ie.cuhk.edu.hk/faculty/LIN-Dahua/">Prof. Dahua Lin</a>.</span>
+        </li>
       </ul>
-      <ul class="news-list" id="news-archive" hidden>
-        <li><time datetime="2025-01">Jan 2025</time><span><strong>RelightVid</strong> was released: multimodally controlled video relighting.</span></li>
-        <li><time datetime="2024-09">Sep 2024</time><span><strong>Make-it-Real</strong> was accepted by <strong>NeurIPS 2024</strong>.</span></li>
-        <li><time datetime="2024-04">Apr 2024</time><span><strong>GPT4Point</strong> was selected as a <strong>CVPR 2024 Highlight</strong>.</span></li>
-        <li><time datetime="2024-03">Mar 2024</time><span><strong>Alpha-CLIP</strong> and <strong>GPT4Point</strong> were accepted by <strong>CVPR 2024</strong>.</span></li>
-        <li><time datetime="2023-09">Sep 2023</time><span>Joined <strong>Fudan University</strong> as a Ph.D. student.</span></li>
-      </ul>
-      <button class="news-toggle" type="button" aria-expanded="false" aria-controls="news-archive">Earlier news <span aria-hidden="true">↓</span></button>
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-heading">

@@ -20,24 +20,6 @@
   window.addEventListener('resize', updateNavigation);
   updateNavigation();
 
-  // Keep the archive toggle below both the recent and expanded news.
-  const archive = document.querySelector('#news-archive');
-  const newsToggle = document.querySelector('.news-toggle');
-  function collapseNews() {
-    archive.hidden = true;
-    newsToggle.hidden = false;
-    newsToggle.setAttribute('aria-expanded', 'false');
-    newsToggle.innerHTML = 'Earlier news <span aria-hidden="true">↓</span>';
-  }
-  collapseNews();
-  window.addEventListener('pageshow', collapseNews);
-  newsToggle.addEventListener('click', () => {
-    const expanded = newsToggle.getAttribute('aria-expanded') === 'true';
-    archive.hidden = expanded;
-    newsToggle.setAttribute('aria-expanded', String(!expanded));
-    newsToggle.innerHTML = expanded ? 'Earlier news <span aria-hidden="true">↓</span>' : 'Earlier news <span aria-hidden="true">↑</span>';
-  });
-
   const wechatDialog = document.querySelector('#wechat-dialog');
   let wechatOpener;
   document.querySelectorAll('.wechat-trigger').forEach(button => {
