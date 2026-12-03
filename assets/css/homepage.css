@@ -62,7 +62,10 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 @media print{.portrait{width:90px;height:108px}}
 
 .project-card {
-  max-width: 29rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: center;
+  gap: 1rem clamp(1rem, 2vw, 1.6rem);
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -73,7 +76,7 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   border-radius: 5px;
 }
 .project-card h3 {
-  margin: 0.9rem 0 0.2rem;
+  margin: 0 0 0.2rem;
   font-size: 1.3rem;
 }
 .project-card p {
