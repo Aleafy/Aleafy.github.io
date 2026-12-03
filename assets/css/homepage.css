@@ -60,3 +60,38 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 @media(max-width:850px){.portrait{width:132px;height:158px}}
 @media(max-width:580px){.portrait{width:103px;height:124px}.brand-logo{width:26px;height:26px}}
 @media print{.portrait{width:90px;height:108px}}
+
+.project-card {
+  max-width: 29rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.project-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.project-card h3 {
+  margin: 0.9rem 0 0.2rem;
+  font-size: 1.3rem;
+}
+.project-card p {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.project-card .project-credit {
+  color: var(--muted);
+  font: 0.875rem/1.5 var(--sans);
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+.project-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
