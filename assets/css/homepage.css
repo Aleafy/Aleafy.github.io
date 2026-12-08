@@ -174,10 +174,15 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
   font-size: 0.9375rem;
 }
 .project-links a {
   text-decoration: underline;
   text-underline-offset: 0.16em;
+}
+.project-status {
+  color: var(--muted);
+  font: 0.8125rem/1.45 var(--sans);
 }
