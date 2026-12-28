@@ -201,13 +201,6 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   .work-filter button { padding: 6px 10px; }
   .paper-meta { gap: 6px; }
 }
-@media (max-width: 470px) {
-  #paper-gpt-policy .paper-links {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    column-gap: 20px;
-  }
-}
 @media (max-width: 410px) {
   .nav-inner { padding-inline: 12px; }
   .nav-links { gap: 5px; }
