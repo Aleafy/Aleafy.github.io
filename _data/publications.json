@@ -284,7 +284,7 @@
       "caption": "Materials under changing views",
       "media_alt": "Make-it-Real truck and globe with animated before-and-after material comparison sliders, followed by an eight-object gallery over a subtle material-sphere background.",
       "selected": true,
-      "summary": "A multimodal model assigns materials to individual parts of a 3D object so each surface responds to light differently."
+      "summary": "GPT-4V examines each part of a 3D object and searches a material library, narrowing its choices from broad categories to specific materials. Make-it-Real uses these matches to generate physically based textures."
     },
     {
       "id": "relightvid",
