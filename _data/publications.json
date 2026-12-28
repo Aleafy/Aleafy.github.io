@@ -145,7 +145,7 @@
       "poster": "mora-world.webp",
       "media_alt": "Figure 1. MoRA-World renders synchronized head and wrist camera views from simulated robot actions.",
       "selected": true,
-      "summary": "MoRA-World turns simulated robot actions into realistic video. Across five tasks, policies trained with our synthetic data achieved 66% success on real robots, up from 18% for the baselines.",
+      "summary": "MoRA-World combines physics simulation and video generation to let robots practice in photorealistic environments that respond to their actions. Our training pipeline turns a single demonstration into many trials across different scene layouts.",
       "figure": {
         "width": 1318,
         "height": 830,
