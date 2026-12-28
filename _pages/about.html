@@ -19,7 +19,7 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=41">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=41">
+  <link rel="stylesheet" href="assets/css/homepage.css?v=42">
   <script src="assets/js/homepage.js?v=15" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
@@ -71,7 +71,7 @@ redirect_from:
       <ul class="news-list" role="list" tabindex="0" aria-labelledby="news-heading">
         <li>
           <time datetime="2026-12-23">2026.12</time>
-          <span>I’m the <strong>first author</strong> of <a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a>, a world model for robot learning. <a href="https://arxiv.org/abs/2612.40964">Paper</a>&nbsp;·&nbsp;<a href="https://github.com/morphi-ai/MoRA-World">Code</a></span>
+          <span>We released <a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a>, a world model for robot learning. <a href="https://arxiv.org/abs/2612.40964">Paper</a>&nbsp;·&nbsp;<a href="https://github.com/morphi-ai/MoRA-World">Code</a></span>
         </li>
         <li>
           <time datetime="2026-09">2026.09</time>
@@ -79,7 +79,7 @@ redirect_from:
         </li>
         <li>
           <time datetime="2026-02">2026.02</time>
-          <span>I’m the <strong>first author</strong> of <a href="https://aleafy.github.io/vrgbx/">V-RGBX</a>, accepted at <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_V-RGBX_Video_Editing_with_Accurate_Controls_over_Intrinsic_Properties_CVPR_2026_paper.html">CVPR 2026</a>. Edit a material or shadow in one frame, and the change follows the scene through the video.</span>
+          <span>Our <a href="https://aleafy.github.io/vrgbx/">V-RGBX</a> paper was accepted at <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_V-RGBX_Video_Editing_with_Accurate_Controls_over_Intrinsic_Properties_CVPR_2026_paper.html">CVPR 2026</a>. Edit a material or shadow in one frame, and the change follows the scene through the video.</span>
         </li>
         <li>
           <time datetime="2026-01">2026.01</time>
@@ -95,7 +95,7 @@ redirect_from:
         </li>
         <li>
           <time datetime="2024-09">2024.09</time>
-          <span>I’m the <strong>first author</strong> of <a href="https://sunzey.github.io/Make-it-Real/">Make-it-Real</a>, accepted at <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/b3b55c366d641c07180c40e4f978f311-Abstract-Conference.html">NeurIPS 2024</a>. Our method assigns materials to individual parts of a 3D object so each surface responds realistically to light.</span>
+          <span>Our <a href="https://sunzey.github.io/Make-it-Real/">Make-it-Real</a> paper was accepted at <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/b3b55c366d641c07180c40e4f978f311-Abstract-Conference.html">NeurIPS 2024</a>. Our method assigns materials to individual parts of a 3D object so each surface responds realistically to light.</span>
         </li>
         <li>
           <time datetime="2024-04">2024.04</time>
@@ -103,7 +103,7 @@ redirect_from:
         </li>
         <li>
           <time datetime="2024-03">2024.03</time>
-          <span>I’m a <strong>co-first author</strong> on two papers accepted at CVPR 2024. <a href="https://aleafy.github.io/alpha-clip/">Alpha-CLIP</a> lets users direct CLIP’s attention to a chosen image region, and <a href="https://gpt4point.github.io/">GPT4Point</a> connects language with 3D geometry.</span>
+          <span>Two of our papers were accepted at CVPR 2024. <a href="https://aleafy.github.io/alpha-clip/">Alpha-CLIP</a> lets users direct CLIP’s attention to a chosen image region, and <a href="https://gpt4point.github.io/">GPT4Point</a> connects language with 3D geometry.</span>
         </li>
         <li>
           <time datetime="2023-09">2023.09</time>
@@ -126,7 +126,7 @@ redirect_from:
         {% for paper in site.data.publications.papers %}
         <article id="paper-{{ paper.id }}" class="paper{% if paper.image == '' %} paper-text-only{% endif %}"{% if paper.selected %} data-selected{% endif %} aria-labelledby="title-{{ paper.id }}">
           {% if paper.id == 'mora-world' %}<span class="legacy-anchor" id="projects" aria-hidden="true"></span>{% endif %}
-          {% if paper.id == 'gpt-policy' %}<span class="legacy-anchor" id="first-author" aria-hidden="true"></span>{% endif %}
+          {% if forloop.first %}<span class="legacy-anchor" id="first-author" aria-hidden="true"></span>{% endif %}
           {% if paper.id == 'gpt4scene' %}<span class="legacy-anchor" id="co-author" aria-hidden="true"></span>{% endif %}
           {% if paper.image != '' %}
           {% if paper.id == 'mora-world' %}
@@ -152,7 +152,6 @@ redirect_from:
           <div class="paper-body">
             <div class="paper-meta">
               <span class="venue{% if paper.venue contains 'Preprint' or paper.venue contains 'Technical' %} venue-preprint{% endif %}">{{ paper.venue }}</span>
-              {% if paper.role != '' %}<span class="author-role">{{ paper.role }}</span>{% endif %}
               {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
             </div>
             <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
@@ -187,8 +186,8 @@ redirect_from:
         <div class="experience-body">
           <div class="experience-heading"><h3>Morphi Robot</h3><span class="experience-date">Mar 2026 – Present</span></div>
           <p><strong>Research Intern</strong></p>
-          <p class="experience-detail">World models and embodied intelligence. First author of <a href="#paper-mora-world">MoRA-World</a>.</p>
-          <p class="experience-detail">Robot-use agents (RUA). Co-first author of <a href="https://cheng-haha.github.io/GPT-Policy/">GPT-Policy</a>.</p>
+          <p class="experience-detail"><a href="#paper-mora-world">MoRA-World</a> · World models for robot learning.</p>
+          <p class="experience-detail"><a href="https://cheng-haha.github.io/GPT-Policy/">GPT-Policy</a> · In-context learning for robot-use agents (RUA).</p>
         </div>
       </div>
       <div class="experience-row"><div class="experience-mark institution-logo adobe-mark" aria-hidden="true"><img src="assets/images/institutions/adobe.png" alt="" loading="lazy"></div><div class="experience-body"><div class="experience-heading"><h3>Adobe Research</h3><span class="experience-date">Jun 2025 – Dec 2025</span></div><p><strong>Research Scientist Intern</strong></p><p class="experience-detail">Video generation and editing.</p></div></div>

@@ -160,10 +160,6 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 }
 .publications-section h2 { padding: 0; }
 .paper { position: relative; }
-.author-role {
-  font: 600 12px/1.5 var(--sans);
-  color: #116958;
-}
 .self-author { white-space: nowrap; }
 .author-toggle {
   padding: 0 0.2em;
