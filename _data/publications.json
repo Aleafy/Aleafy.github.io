@@ -1,6 +1,65 @@
 {
   "papers": [
     {
+      "id": "mora-world",
+      "title": "MoRA-World: A World Robots Can Practice In",
+      "contributors": "Base model core contributors",
+      "authors": [
+        {
+          "name": "Ye Fang",
+          "marker": ""
+        },
+        {
+          "name": "Shuai Yang",
+          "marker": ""
+        },
+        {
+          "name": "Xin Ma",
+          "marker": ""
+        },
+        {
+          "name": "Yixuan Li",
+          "marker": ""
+        }
+      ],
+      "venue": "Technical Report 2026",
+      "image": "mora-world.webp",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://morphi-ai.github.io/world-engine/"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.40964"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.40964"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/morphi-ai/MoRA-World"
+        },
+        {
+          "label": "Overview",
+          "url": "https://morphi-ai.github.io/world-engine/#take"
+        },
+        {
+          "label": "Blog (中文)",
+          "url": "https://cheng-haha.github.io/mora-world-note/"
+        }
+      ],
+      "role": "Core contributor",
+      "highlight": "",
+      "short": "",
+      "video": "",
+      "poster": "mora-world.webp",
+      "media_alt": "Figure 1. MoRA-World renders synchronized head and wrist camera views from simulated robot actions.",
+      "selected": true,
+      "summary": "MoRA-World turns simulated robot actions into realistic video. Across five tasks, policies trained with our synthetic data achieved 66% success on real robots, up from 18% for the baselines."
+    },
+    {
       "id": "gpt-policy",
       "title": "In-Context Robot Learning with VLM Agents",
       "authors": [
@@ -90,65 +149,6 @@
       "media_alt": "Complete GPT-Policy demonstration arranging five blocks into the target T shape, accelerated to 60 times real time with a final-state hold.",
       "selected": true,
       "summary": "Across four real-world tasks, showing the agent human video demonstrations raised its average success rate from 10% to 80% without retraining."
-    },
-    {
-      "id": "mora-world",
-      "title": "MoRA-World: A World Robots Can Practice In",
-      "contributors": "Base model core contributors",
-      "authors": [
-        {
-          "name": "Ye Fang",
-          "marker": ""
-        },
-        {
-          "name": "Shuai Yang",
-          "marker": ""
-        },
-        {
-          "name": "Xin Ma",
-          "marker": ""
-        },
-        {
-          "name": "Yixuan Li",
-          "marker": ""
-        }
-      ],
-      "venue": "Technical Report 2026",
-      "image": "mora-world.webp",
-      "links": [
-        {
-          "label": "Project",
-          "url": "https://morphi-ai.github.io/world-engine/"
-        },
-        {
-          "label": "arXiv",
-          "url": "https://arxiv.org/abs/2612.40964"
-        },
-        {
-          "label": "PDF",
-          "url": "https://arxiv.org/pdf/2612.40964"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/morphi-ai/MoRA-World"
-        },
-        {
-          "label": "Overview",
-          "url": "https://morphi-ai.github.io/world-engine/#take"
-        },
-        {
-          "label": "Blog (中文)",
-          "url": "https://cheng-haha.github.io/mora-world-note/"
-        }
-      ],
-      "role": "Core contributor",
-      "highlight": "",
-      "short": "",
-      "video": "",
-      "poster": "mora-world.webp",
-      "media_alt": "Figure 1. MoRA-World renders synchronized head and wrist camera views from simulated robot actions.",
-      "selected": true,
-      "summary": "MoRA-World turns simulated robot actions into realistic video. Across five tasks, policies trained with our synthetic data achieved 66% success on real robots, up from 18% for the baselines."
     },
     {
       "id": "vrgbx",
@@ -585,7 +585,9 @@
       "video": "",
       "poster": "gpt4point-overview.jpg",
       "caption": "Point-language understanding & generation",
-      "media_alt": "GPT4Point overview: 3D recognition, captioning, question answering, and generation."
+      "media_alt": "GPT4Point overview: 3D recognition, captioning, question answering, and generation.",
+      "selected": true,
+      "summary": "GPT4Point describes 3D point clouds, answers questions about them, and uses their shape and color to guide 3D generation."
     },
     {
       "id": "gemini-gpt4v",

@@ -24,7 +24,7 @@
   }
 
   filter.hidden = false;
-  showWorks('selected');
+  showWorks('all');
   revealLinkedWork();
   window.addEventListener('hashchange', revealLinkedWork);
   for (const button of buttons) {

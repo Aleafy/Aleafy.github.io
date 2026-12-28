@@ -20,7 +20,7 @@ redirect_from:
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=41">
   <link rel="stylesheet" href="assets/css/homepage.css?v=40">
-  <script src="assets/js/homepage.js?v=13" defer></script>
+  <script src="assets/js/homepage.js?v=14" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
 <body>
@@ -30,8 +30,8 @@ redirect_from:
     <a class="nav-brand" href="#about-me"><img class="brand-logo" src="assets/images/institutions/fudan.svg" alt="" width="28" height="28" aria-hidden="true"><span>Ye Fang</span></a>
     <div class="nav-links">
       <a href="#about-me" aria-current="location">About</a>
-      <a href="#publications">Works</a>
       <a href="#news">News</a>
+      <a href="#publications">Works</a>
       <a href="#education">Education</a>
       <a href="#internships">Internships</a>
       <a href="#service">Service</a>
@@ -62,61 +62,6 @@ redirect_from:
       <div class="contact-actions">
         <div class="contact-badge"><span class="contact-emoji" aria-hidden="true">📬</span><span>Contact me via <a href="mailto:{{ site.author.email }}">Email</a><span class="contact-divider" aria-hidden="true"> / </span><button type="button" class="wechat-trigger" aria-haspopup="dialog" aria-controls="wechat-dialog">WeChat</button></span></div>
         <a class="scholar-badge" data-scholar-local="assets/data/scholar.json" data-scholar-remote="https://raw.githubusercontent.com/Aleafy/Aleafy.github.io/main/assets/data/scholar.json" data-scholar-checked="{{ site.data.scholar.checked_on }}" href="{{ site.author.googlescholar }}" title="Total citations on Google Scholar · checked {{ site.data.scholar.checked_on }}"><span class="contact-emoji" aria-hidden="true">🎓</span><span>Google Scholar Citations: <strong id="scholar-citations">{{ site.data.scholar.total_citations }}</strong></span><span class="badge-arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
-      <span id="-publications" class="legacy-anchor" aria-hidden="true"></span>
-      <div class="section-heading">
-        <h2 id="publications-heading">Works</h2>
-        <div class="work-filter" role="group" aria-label="Filter works" hidden>
-          <button type="button" data-filter="selected" aria-controls="work-list" aria-pressed="true">Selected</button>
-          <button type="button" data-filter="all" aria-controls="work-list" aria-pressed="false">All ({{ site.data.publications.papers | size }})</button>
-        </div>
-      </div>
-      <div class="publication-toolbar"><p class="publication-legend"><sup>*</sup> Equal contribution <span aria-hidden="true">·</span> <sup>†</sup> Corresponding author</p><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause previews</button></div>
-      <div id="work-list">
-        {% for paper in site.data.publications.papers %}
-        <article id="paper-{{ paper.id }}" class="paper{% if paper.image == '' %} paper-text-only{% endif %}"{% if paper.selected %} data-selected{% endif %} aria-labelledby="title-{{ paper.id }}">
-          {% if paper.id == 'mora-world' %}<span class="legacy-anchor" id="projects" aria-hidden="true"></span>{% endif %}
-          {% if paper.id == 'gpt-policy' %}<span class="legacy-anchor" id="first-author" aria-hidden="true"></span>{% endif %}
-          {% if paper.id == 'gpt4scene' %}<span class="legacy-anchor" id="co-author" aria-hidden="true"></span>{% endif %}
-          {% if paper.image != '' %}
-          {% if paper.id == 'mora-world' %}
-          <a class="paper-image project-figure" href="assets/media/projects/{{ paper.poster }}?v=3" aria-label="View MoRA-World Figure 1 at full size">
-            <img src="assets/media/projects/{{ paper.poster }}?v=3" alt="{{ paper.media_alt | escape }}" width="1318" height="830" loading="lazy">
-          </a>
-          {% elsif paper.id == 'alpha-clip' %}
-          <button type="button" class="paper-image click-preview" aria-label="Play Alpha-CLIP demos" aria-pressed="false" title="Click to play demos">
-            <span class="media-frame">
-              <img class="demo-teaser" src="assets/media/publications/alpha-clip-overview.jpg" alt="Alpha-CLIP teaser: region-aware visual understanding and generation" loading="lazy" width="640" height="360">
-              <video class="paper-video" data-click-preview="true" data-src="assets/media/publications/{{ paper.video }}" poster="assets/media/publications/{{ paper.poster }}" muted loop playsinline preload="none" aria-hidden="true" width="640" height="360" hidden></video>
-              <span class="demo-play-icon" aria-hidden="true">▶</span>
-            </span>
-          </button>
-          {% else %}
-          <a class="paper-image{% if paper.video != '' %} has-video{% endif %}" href="{{ paper.links[0].url }}" aria-label="{{ paper.title | escape }} — paper">
-            <div class="media-frame">
-              {% if paper.video != '' %}<video class="paper-video" data-src="assets/media/publications/{{ paper.video }}" poster="assets/media/publications/{{ paper.poster }}" muted loop playsinline preload="none" aria-hidden="true" width="640" height="360"></video>{% else %}<img src="assets/media/publications/{{ paper.poster }}" alt="{{ paper.media_alt | escape }}" loading="lazy" width="640" height="360">{% endif %}
-            </div>
-          </a>
-          {% endif %}
-          {% endif %}
-          <div class="paper-body">
-            <div class="paper-meta">
-              <span class="venue{% if paper.venue contains 'Preprint' or paper.venue contains 'Technical' %} venue-preprint{% endif %}">{{ paper.venue }}</span>
-              {% if paper.role != '' %}<span class="author-role">{{ paper.role }}</span>{% endif %}
-              {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
-            </div>
-            <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
-            <p class="authors">{% if paper.contributors %}<span class="contributors">{{ paper.contributors }}</span> · {% endif %}{% for author in paper.authors %}{% if author.name == 'Ye Fang' %}<strong class="self-author">{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}{% if author.marker != '' %}<sup>{{ author.marker }}</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-            {% if paper.summary %}<p class="paper-summary">{{ paper.summary }}</p>{% endif %}
-            <div class="paper-links" aria-label="Links for {{ paper.title | escape }}">
-              {% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}<span aria-hidden="true"> ↗</span></a>{% endfor %}
-            </div>
-          </div>
-        </article>
-        {% endfor %}
       </div>
     </section>
 
@@ -172,6 +117,61 @@ redirect_from:
           <span>I started my Ph.D. in Computer Science and Artificial Intelligence at <a href="#education">Fudan University</a>, advised by <a href="https://www.ie.cuhk.edu.hk/faculty/LIN-Dahua/">Prof. Dahua Lin</a>.</span>
         </li>
       </ul>
+    </section>
+
+    <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
+      <span id="-publications" class="legacy-anchor" aria-hidden="true"></span>
+      <div class="section-heading">
+        <h2 id="publications-heading">Works</h2>
+        <div class="work-filter" role="group" aria-label="Filter works" hidden>
+          <button type="button" data-filter="all" aria-controls="work-list" aria-pressed="true">All ({{ site.data.publications.papers | size }})</button>
+          <button type="button" data-filter="selected" aria-controls="work-list" aria-pressed="false">Selected</button>
+        </div>
+      </div>
+      <div class="publication-toolbar"><p class="publication-legend"><sup>*</sup> Equal contribution <span aria-hidden="true">·</span> <sup>†</sup> Corresponding author</p><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause previews</button></div>
+      <div id="work-list">
+        {% for paper in site.data.publications.papers %}
+        <article id="paper-{{ paper.id }}" class="paper{% if paper.image == '' %} paper-text-only{% endif %}"{% if paper.selected %} data-selected{% endif %} aria-labelledby="title-{{ paper.id }}">
+          {% if paper.id == 'mora-world' %}<span class="legacy-anchor" id="projects" aria-hidden="true"></span>{% endif %}
+          {% if paper.id == 'gpt-policy' %}<span class="legacy-anchor" id="first-author" aria-hidden="true"></span>{% endif %}
+          {% if paper.id == 'gpt4scene' %}<span class="legacy-anchor" id="co-author" aria-hidden="true"></span>{% endif %}
+          {% if paper.image != '' %}
+          {% if paper.id == 'mora-world' %}
+          <a class="paper-image project-figure" href="assets/media/projects/{{ paper.poster }}?v=3" aria-label="View MoRA-World Figure 1 at full size">
+            <img src="assets/media/projects/{{ paper.poster }}?v=3" alt="{{ paper.media_alt | escape }}" width="1318" height="830" loading="lazy">
+          </a>
+          {% elsif paper.id == 'alpha-clip' %}
+          <button type="button" class="paper-image click-preview" aria-label="Play Alpha-CLIP demos" aria-pressed="false" title="Click to play demos">
+            <span class="media-frame">
+              <img class="demo-teaser" src="assets/media/publications/alpha-clip-overview.jpg" alt="Alpha-CLIP teaser: region-aware visual understanding and generation" loading="lazy" width="640" height="360">
+              <video class="paper-video" data-click-preview="true" data-src="assets/media/publications/{{ paper.video }}" poster="assets/media/publications/{{ paper.poster }}" muted loop playsinline preload="none" aria-hidden="true" width="640" height="360" hidden></video>
+              <span class="demo-play-icon" aria-hidden="true">▶</span>
+            </span>
+          </button>
+          {% else %}
+          <a class="paper-image{% if paper.video != '' %} has-video{% endif %}" href="{{ paper.links[0].url }}" aria-label="{{ paper.title | escape }} — paper">
+            <div class="media-frame">
+              {% if paper.video != '' %}<video class="paper-video" data-src="assets/media/publications/{{ paper.video }}" poster="assets/media/publications/{{ paper.poster }}" muted loop playsinline preload="none" aria-hidden="true" width="640" height="360"></video>{% else %}<img src="assets/media/publications/{{ paper.poster }}" alt="{{ paper.media_alt | escape }}" loading="lazy" width="640" height="360">{% endif %}
+            </div>
+          </a>
+          {% endif %}
+          {% endif %}
+          <div class="paper-body">
+            <div class="paper-meta">
+              <span class="venue{% if paper.venue contains 'Preprint' or paper.venue contains 'Technical' %} venue-preprint{% endif %}">{{ paper.venue }}</span>
+              {% if paper.role != '' %}<span class="author-role">{{ paper.role }}</span>{% endif %}
+              {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
+            </div>
+            <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
+            <p class="authors">{% if paper.contributors %}<span class="contributors">{{ paper.contributors }}</span> · {% endif %}{% for author in paper.authors %}{% if author.name == 'Ye Fang' %}<strong class="self-author">{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}{% if author.marker != '' %}<sup>{{ author.marker }}</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+            {% if paper.summary %}<p class="paper-summary">{{ paper.summary }}</p>{% endif %}
+            <div class="paper-links" aria-label="Links for {{ paper.title | escape }}">
+              {% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}<span aria-hidden="true"> ↗</span></a>{% endfor %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
     </section>
 
     <section id="education" class="section" aria-labelledby="education-heading">
