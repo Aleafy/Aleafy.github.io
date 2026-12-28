@@ -177,7 +177,7 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   box-shadow: none;
 }
 .paper { position: relative; }
-.self-author { white-space: nowrap; }
+.author-name { white-space: nowrap; }
 .author-toggle {
   padding: 0 0.2em;
   border: 0;

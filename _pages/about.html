@@ -19,7 +19,7 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=42">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=49">
+  <link rel="stylesheet" href="assets/css/homepage.css?v=50">
   <script src="assets/js/homepage.js?v=16" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
@@ -158,8 +158,8 @@ redirect_from:
               {%- for author in paper.authors -%}
                 {%- if forloop.index0 == paper.author_preview -%}<span id="more-{{ paper.id }}" class="more-authors">{%- endif -%}
                 {%- unless forloop.first -%}, {% endunless -%}
-                {%- if author.name == site.author.name -%}<strong class="self-author">{{ author.name }}</strong>{%- else -%}{{ author.name }}{%- endif -%}
-                {%- if author.marker != '' -%}<sup>{{ author.marker }}</sup>{%- endif -%}
+                <span class="author-name">{%- if author.name == site.author.name -%}<strong class="self-author">{{ author.name }}</strong>{%- else -%}{{ author.name }}{%- endif -%}
+                {%- if author.marker != '' -%}<sup>{{ author.marker }}</sup>{%- endif -%}</span>
               {%- endfor -%}
               {%- if paper.author_preview and paper.authors.size > paper.author_preview -%}</span> <button type="button" class="author-toggle" aria-controls="more-{{ paper.id }}" aria-expanded="true" data-count="{{ paper.authors.size | minus: paper.author_preview }}" hidden>Show fewer</button>{%- endif -%}
             </p>

@@ -161,7 +161,7 @@
         },
         {
           "name": "Tong Wu",
-          "marker": ""
+          "marker": "†"
         },
         {
           "name": "Valentin Deschaintre",
@@ -189,7 +189,7 @@
         },
         {
           "name": "Tuanfeng Yang Wang",
-          "marker": ""
+          "marker": "†"
         }
       ],
       "venue": "CVPR 2026",
@@ -323,7 +323,8 @@
       "click_preview": {
         "label": "GPT-Policy",
         "cover": "projects/gpt-policy-figure1.webp?v=3"
-      }
+      },
+      "author_preview": 4
     },
     {
       "id": "scoper",
@@ -397,7 +398,7 @@
         },
         {
           "name": "Tong Wu",
-          "marker": ""
+          "marker": "†"
         },
         {
           "name": "Jiaqi Wang",
@@ -413,7 +414,7 @@
         },
         {
           "name": "Dahua Lin",
-          "marker": ""
+          "marker": "†"
         }
       ],
       "venue": "NeurIPS 2024",
@@ -541,7 +542,7 @@
         },
         {
           "name": "Jiaqi Wang",
-          "marker": ""
+          "marker": "†"
         },
         {
           "name": "Dahua Lin",
@@ -549,7 +550,7 @@
         },
         {
           "name": "Hengshuang Zhao",
-          "marker": ""
+          "marker": "†"
         }
       ],
       "venue": "CVPR 2024",
@@ -616,7 +617,7 @@
         },
         {
           "name": "Jiaqi Wang",
-          "marker": ""
+          "marker": "†"
         }
       ],
       "venue": "CVPR 2024",
@@ -671,11 +672,11 @@
         },
         {
           "name": "Jiaqi Wang",
-          "marker": ""
+          "marker": "†"
         },
         {
           "name": "Hengshuang Zhao",
-          "marker": ""
+          "marker": "†"
         }
       ],
       "venue": "ICLR 2026",
@@ -789,11 +790,11 @@
         },
         {
           "name": "Jiaqi Wang",
-          "marker": ""
+          "marker": "†"
         },
         {
           "name": "Hengshuang Zhao",
-          "marker": ""
+          "marker": "†"
         }
       ],
       "venue": "Technical Report 2023",
