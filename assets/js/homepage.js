@@ -133,13 +133,14 @@
   document.querySelectorAll('.click-preview').forEach(button => {
     const video = button.querySelector('video');
     const teaser = button.querySelector('.demo-teaser');
+    const label = button.dataset.label;
     function showDemo(active) {
       video.dataset.active = String(active);
       video.dataset.explicitPlay = String(active);
       video.hidden = !active;
       teaser.hidden = active;
       button.setAttribute('aria-pressed', String(active));
-      button.setAttribute('aria-label', active ? 'Show Alpha-CLIP teaser' : 'Play Alpha-CLIP demos');
+      button.setAttribute('aria-label', active ? `Show ${label} cover` : `Play ${label} demos`);
       button.title = active ? 'Click to return to teaser' : 'Click to play demos';
       if (active) { visible.add(video); video.currentTime = 0; }
       updateVideo(video);
