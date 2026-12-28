@@ -175,6 +175,11 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   background: #e8f6f1;
   box-shadow: inset 0 0 0 1px #c7e9dd;
 }
+.paper:not([data-selected]) .venue-report {
+  color: #586e67;
+  background: #f2f5f4;
+  box-shadow: none;
+}
 .paper { position: relative; }
 .self-author { white-space: nowrap; }
 .author-toggle {

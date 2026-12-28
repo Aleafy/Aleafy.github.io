@@ -221,7 +221,7 @@
       "caption": "Original → edited · Light & materials",
       "media_alt": "Three V-RGBX before-and-after editing cases: multi-attribute living room editing, real-world vase scene editing, and normal-controlled table geometry.",
       "selected": true,
-      "summary": "Edit lighting, materials, or geometry in one frame and the changes follow the scene throughout the video."
+      "summary": "V-RGBX unifies inverse rendering and video synthesis for physically grounded video editing. Intrinsic Propagation keeps keyframe edits to lighting, materials, and geometry consistent as objects and cameras move."
     },
     {
       "id": "make-it-real",
@@ -490,120 +490,6 @@
       "summary": "A mask tells a vision-language model which part of an image to focus on, from a single object to a small detail."
     },
     {
-      "id": "gpt4point-plus",
-      "title": "GPT4Point++: Advancing Unified Point-Language Understanding and Generation",
-      "authors": [
-        {
-          "name": "Zhangyang Qi",
-          "marker": ""
-        },
-        {
-          "name": "Ye Fang",
-          "marker": ""
-        },
-        {
-          "name": "Zeyi Sun",
-          "marker": ""
-        },
-        {
-          "name": "Xiaoyang Wu",
-          "marker": ""
-        },
-        {
-          "name": "Tong Wu",
-          "marker": ""
-        },
-        {
-          "name": "Jiaqi Wang",
-          "marker": ""
-        },
-        {
-          "name": "Dahua Lin",
-          "marker": ""
-        },
-        {
-          "name": "Hengshuang Zhao",
-          "marker": ""
-        }
-      ],
-      "venue": "IEEE TPAMI 2025",
-      "image": "gpt4point-plus-architecture.jpg",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://doi.org/10.1109/TPAMI.2025.3597938"
-        }
-      ],
-      "role": "",
-      "highlight": "",
-      "short": "",
-      "video": "",
-      "poster": "gpt4point-plus-architecture.jpg",
-      "caption": "Point-language understanding & generation",
-      "media_alt": "Architecture comparison of GPT4Point and GPT4Point++, from Hengshuang Zhao’s TPAMI 2025 publication entry."
-    },
-    {
-      "id": "gemini-gpt4v",
-      "title": "Gemini vs GPT-4V: A Preliminary Comparison and Combination of Vision-Language Models Through Qualitative Cases",
-      "authors": [
-        {
-          "name": "Zhangyang Qi",
-          "marker": ""
-        },
-        {
-          "name": "Ye Fang",
-          "marker": ""
-        },
-        {
-          "name": "Mengchen Zhang",
-          "marker": ""
-        },
-        {
-          "name": "Zeyi Sun",
-          "marker": ""
-        },
-        {
-          "name": "Tong Wu",
-          "marker": ""
-        },
-        {
-          "name": "Ziwei Liu",
-          "marker": ""
-        },
-        {
-          "name": "Dahua Lin",
-          "marker": ""
-        },
-        {
-          "name": "Jiaqi Wang",
-          "marker": ""
-        },
-        {
-          "name": "Hengshuang Zhao",
-          "marker": ""
-        }
-      ],
-      "venue": "Technical Report 2023",
-      "image": "gemini-gpt4v-comparison.jpg",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2312.15011"
-        },
-        {
-          "label": "Project",
-          "url": "https://github.com/Qi-Zhangyang/Gemini-vs-GPT4V"
-        }
-      ],
-      "role": "",
-      "highlight": "",
-      "short": "",
-      "video": "",
-      "poster": "gemini-gpt4v-comparison.jpg",
-      "caption": "Multimodal understanding & reasoning",
-      "media_alt": "Official Gemini vs GPT-4V qualitative example: chart-to-code generation with the input chart and both model outputs."
-    },
-    {
       "id": "gpt-policy",
       "title": "In-Context Robot Learning with VLM Agents",
       "authors": [
@@ -755,6 +641,120 @@
       "poster": "gpt4scene.jpg",
       "caption": "Video → 3D scene understanding",
       "media_alt": "GPT4Scene visual overview from the project website."
+    },
+    {
+      "id": "gpt4point-plus",
+      "title": "GPT4Point++: Advancing Unified Point-Language Understanding and Generation",
+      "authors": [
+        {
+          "name": "Zhangyang Qi",
+          "marker": ""
+        },
+        {
+          "name": "Ye Fang",
+          "marker": ""
+        },
+        {
+          "name": "Zeyi Sun",
+          "marker": ""
+        },
+        {
+          "name": "Xiaoyang Wu",
+          "marker": ""
+        },
+        {
+          "name": "Tong Wu",
+          "marker": ""
+        },
+        {
+          "name": "Jiaqi Wang",
+          "marker": ""
+        },
+        {
+          "name": "Dahua Lin",
+          "marker": ""
+        },
+        {
+          "name": "Hengshuang Zhao",
+          "marker": ""
+        }
+      ],
+      "venue": "IEEE TPAMI 2025",
+      "image": "gpt4point-plus-architecture.jpg",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1109/TPAMI.2025.3597938"
+        }
+      ],
+      "role": "",
+      "highlight": "",
+      "short": "",
+      "video": "",
+      "poster": "gpt4point-plus-architecture.jpg",
+      "caption": "Point-language understanding & generation",
+      "media_alt": "Architecture comparison of GPT4Point and GPT4Point++, from Hengshuang Zhao’s TPAMI 2025 publication entry."
+    },
+    {
+      "id": "gemini-gpt4v",
+      "title": "Gemini vs GPT-4V: A Preliminary Comparison and Combination of Vision-Language Models Through Qualitative Cases",
+      "authors": [
+        {
+          "name": "Zhangyang Qi",
+          "marker": ""
+        },
+        {
+          "name": "Ye Fang",
+          "marker": ""
+        },
+        {
+          "name": "Mengchen Zhang",
+          "marker": ""
+        },
+        {
+          "name": "Zeyi Sun",
+          "marker": ""
+        },
+        {
+          "name": "Tong Wu",
+          "marker": ""
+        },
+        {
+          "name": "Ziwei Liu",
+          "marker": ""
+        },
+        {
+          "name": "Dahua Lin",
+          "marker": ""
+        },
+        {
+          "name": "Jiaqi Wang",
+          "marker": ""
+        },
+        {
+          "name": "Hengshuang Zhao",
+          "marker": ""
+        }
+      ],
+      "venue": "Technical Report 2023",
+      "image": "gemini-gpt4v-comparison.jpg",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2312.15011"
+        },
+        {
+          "label": "Project",
+          "url": "https://github.com/Qi-Zhangyang/Gemini-vs-GPT4V"
+        }
+      ],
+      "role": "",
+      "highlight": "",
+      "short": "",
+      "video": "",
+      "poster": "gemini-gpt4v-comparison.jpg",
+      "caption": "Multimodal understanding & reasoning",
+      "media_alt": "Official Gemini vs GPT-4V qualitative example: chart-to-code generation with the input chart and both model outputs."
     }
   ]
 }
