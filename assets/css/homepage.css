@@ -27,6 +27,12 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 
 .morphi-mark{color:#268481;background:#ecfaf7;border-color:#d9eeea}
 .experience-detail a{white-space:nowrap}
+.experience-projects { display: inline-block; }
+.experience-projects::before { content: "· "; }
+@media (max-width: 580px) {
+  .experience-projects { display: block; }
+  .experience-projects::before { content: none; }
+}
 .wechat-dialog{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;border:1px solid #e3e7ed;padding:29px 25px 22px;border-radius:16px;box-shadow:0 24px 100px rgba(28,45,74,.25);text-align:center;color:#354357;background:white}.wechat-dialog::backdrop{background:rgba(25,37,56,.47);backdrop-filter:blur(4px)}.wechat-dialog h2{font:600 18px/1.5 var(--sans);margin:0 0 4px;padding:0 15px}.wechat-dialog>p{font-size:14px;color:#7b8594;margin-bottom:6px}.wechat-dialog img{max-width:310px;width:100%;height:auto;margin:0 auto}.wechat-dialog .wechat-note{font-size:12px;line-height:1.6;margin:0 auto;max-width:320px}.dialog-close{position:absolute;right:10px;top:8px;background:#f3f5f8;border:0;border-radius:50%;width:29px;height:29px;cursor:pointer;color:#627085;font:22px/1 var(--sans)}.dialog-close:hover{background:#e8edf3}.modal-open{overflow:hidden}
 @media(max-width:1100px){.contact-badge,.contact-actions .scholar-badge{padding:12px 14px;font-size:12px}.contact-emoji{font-size:19px}.scholar-badge strong{font-size:15px}}
 @media(max-width:580px){.contact-actions{gap:10px}.contact-badge,.contact-actions .scholar-badge{width:100%;justify-content:center;font-size:12px;padding:13px 12px}.wechat-dialog{padding:28px 16px 20px}.wechat-dialog h2{font-size:16px}}
