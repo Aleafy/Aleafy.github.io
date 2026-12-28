@@ -100,6 +100,14 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 .news-list li + li {
   border-top: 1px dashed #c0d0dc;
 }
+.news-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.85rem;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
 .news-list time {
   color: #286b93;
   font: 700 0.875rem/1.55 var(--sans);
