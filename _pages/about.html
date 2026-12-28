@@ -19,8 +19,8 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=41">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=40">
-  <script src="assets/js/homepage.js?v=14" defer></script>
+  <link rel="stylesheet" href="assets/css/homepage.css?v=41">
+  <script src="assets/js/homepage.js?v=15" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
 <body>
@@ -71,14 +71,7 @@ redirect_from:
       <ul class="news-list" role="list" tabindex="0" aria-labelledby="news-heading">
         <li>
           <time datetime="2026-12-23">2026.12</time>
-          <span>We released the <a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a> report and code. I’m a <strong>core contributor</strong> to the base model.
-            <span class="news-links">
-              <a href="https://arxiv.org/abs/2612.40964">arXiv</a>
-              <a href="https://arxiv.org/pdf/2612.40964">PDF</a>
-              <a href="https://github.com/morphi-ai/MoRA-World">Code</a>
-              <a href="https://cheng-haha.github.io/mora-world-note/" hreflang="zh">Blog (<span lang="zh">中文</span>)</a>
-            </span>
-          </span>
+          <span>I’m the <strong>first author</strong> of <a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a>, a world model for robot learning. <a href="https://arxiv.org/abs/2612.40964">Paper</a>&nbsp;·&nbsp;<a href="https://github.com/morphi-ai/MoRA-World">Code</a></span>
         </li>
         <li>
           <time datetime="2026-09">2026.09</time>
@@ -163,7 +156,15 @@ redirect_from:
               {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
             </div>
             <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
-            <p class="authors">{% if paper.contributors %}<span class="contributors">{{ paper.contributors }}</span> · {% endif %}{% for author in paper.authors %}{% if author.name == 'Ye Fang' %}<strong class="self-author">{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}{% if author.marker != '' %}<sup>{{ author.marker }}</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+            <p class="authors">
+              {%- for author in paper.authors -%}
+                {%- if forloop.index0 == paper.author_preview -%}<span id="more-{{ paper.id }}" class="more-authors">{%- endif -%}
+                {%- unless forloop.first -%}, {% endunless -%}
+                {%- if author.name == site.author.name -%}<strong class="self-author">{{ author.name }}</strong>{%- else -%}{{ author.name }}{%- endif -%}
+                {%- if author.marker != '' -%}<sup>{{ author.marker }}</sup>{%- endif -%}
+              {%- endfor -%}
+              {%- if paper.author_preview and paper.authors.size > paper.author_preview -%}</span> <button type="button" class="author-toggle" aria-controls="more-{{ paper.id }}" aria-expanded="true" data-count="{{ paper.authors.size | minus: paper.author_preview }}" hidden>Show fewer</button>{%- endif -%}
+            </p>
             {% if paper.summary %}<p class="paper-summary">{{ paper.summary }}</p>{% endif %}
             <div class="paper-links" aria-label="Links for {{ paper.title | escape }}">
               {% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}<span aria-hidden="true"> ↗</span></a>{% endfor %}
@@ -186,7 +187,7 @@ redirect_from:
         <div class="experience-body">
           <div class="experience-heading"><h3>Morphi Robot</h3><span class="experience-date">Mar 2026 – Present</span></div>
           <p><strong>Research Intern</strong></p>
-          <p class="experience-detail">World models and embodied intelligence. Core contributor to <a href="#paper-mora-world">MoRA-World</a>.</p>
+          <p class="experience-detail">World models and embodied intelligence. First author of <a href="#paper-mora-world">MoRA-World</a>.</p>
           <p class="experience-detail">Robot-use agents (RUA). Co-first author of <a href="https://cheng-haha.github.io/GPT-Policy/">GPT-Policy</a>.</p>
         </div>
       </div>

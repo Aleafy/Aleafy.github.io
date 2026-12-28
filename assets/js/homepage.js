@@ -5,6 +5,18 @@
   const buttons = [...filter.querySelectorAll('button')];
   const papers = [...document.querySelectorAll('#work-list .paper')];
 
+  for (const toggle of document.querySelectorAll('.author-toggle')) {
+    const authors = document.getElementById(toggle.getAttribute('aria-controls'));
+    function setExpanded(expanded) {
+      authors.hidden = !expanded;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer' : `+ ${toggle.dataset.count} authors`;
+    }
+    setExpanded(false);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setExpanded(authors.hidden));
+  }
+
   function showWorks(mode) {
     for (const paper of papers) {
       paper.hidden = mode === 'selected' && !paper.hasAttribute('data-selected');

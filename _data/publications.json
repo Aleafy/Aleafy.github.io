@@ -3,7 +3,7 @@
     {
       "id": "mora-world",
       "title": "MoRA-World: A World Robots Can Practice In",
-      "contributors": "Base model core contributors",
+      "author_preview": 4,
       "authors": [
         {
           "name": "Ye Fang",
@@ -20,37 +20,125 @@
         {
           "name": "Yixuan Li",
           "marker": ""
+        },
+        {
+          "name": "Dongzhou Cheng",
+          "marker": ""
+        },
+        {
+          "name": "Gengxiong Zhuang",
+          "marker": ""
+        },
+        {
+          "name": "Weizhi Xue",
+          "marker": ""
+        },
+        {
+          "name": "Taoran Yi",
+          "marker": ""
+        },
+        {
+          "name": "Owen Cheng",
+          "marker": ""
+        },
+        {
+          "name": "Xingwu Zhang",
+          "marker": ""
+        },
+        {
+          "name": "Maoke Yang",
+          "marker": ""
+        },
+        {
+          "name": "Weizhi Chen",
+          "marker": ""
+        },
+        {
+          "name": "Yuxi Wei",
+          "marker": ""
+        },
+        {
+          "name": "Fan Feng",
+          "marker": ""
+        },
+        {
+          "name": "Xiruo Wang",
+          "marker": ""
+        },
+        {
+          "name": "Yikai Kang",
+          "marker": ""
+        },
+        {
+          "name": "Biyin Feng",
+          "marker": ""
+        },
+        {
+          "name": "Yao Li",
+          "marker": ""
+        },
+        {
+          "name": "Chufeng Tang",
+          "marker": ""
+        },
+        {
+          "name": "Jiaxing Huang",
+          "marker": ""
+        },
+        {
+          "name": "Jie Gui",
+          "marker": ""
+        },
+        {
+          "name": "Wenyao Jin",
+          "marker": ""
+        },
+        {
+          "name": "Siyuan Dong",
+          "marker": ""
+        },
+        {
+          "name": "Tianwei Lin",
+          "marker": ""
+        },
+        {
+          "name": "Xiaoqing Ye",
+          "marker": ""
+        },
+        {
+          "name": "Tai Wang",
+          "marker": ""
+        },
+        {
+          "name": "Qingqiu Huang",
+          "marker": ""
+        },
+        {
+          "name": "Tong Wu",
+          "marker": ""
         }
       ],
       "venue": "Technical Report 2026",
       "image": "mora-world.webp",
       "links": [
         {
-          "label": "Project",
-          "url": "https://morphi-ai.github.io/world-engine/"
-        },
-        {
-          "label": "arXiv",
+          "label": "Paper",
           "url": "https://arxiv.org/abs/2612.40964"
         },
         {
-          "label": "PDF",
-          "url": "https://arxiv.org/pdf/2612.40964"
+          "label": "Project",
+          "url": "https://morphi-ai.github.io/world-engine/"
         },
         {
           "label": "Code",
           "url": "https://github.com/morphi-ai/MoRA-World"
         },
         {
-          "label": "Overview",
+          "label": "Video",
           "url": "https://morphi-ai.github.io/world-engine/#take"
-        },
-        {
-          "label": "Blog (中文)",
-          "url": "https://cheng-haha.github.io/mora-world-note/"
         }
       ],
-      "role": "Core contributor",
+      "role": "First author",
       "highlight": "",
       "short": "",
       "video": "",
