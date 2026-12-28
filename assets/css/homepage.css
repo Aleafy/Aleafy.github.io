@@ -161,11 +161,13 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 .project-card h3 {
   margin: 0 0 0.2rem;
   font-size: 1.3rem;
+  text-wrap: balance;
 }
 .project-card p {
   margin: 0 0 0.75rem;
   font-size: 1rem;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 .project-card .project-credit {
   color: var(--muted);
@@ -182,7 +184,6 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
-.project-status {
-  color: var(--muted);
-  font: 0.8125rem/1.45 var(--sans);
+.project-figure {
+  cursor: zoom-in;
 }

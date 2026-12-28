@@ -19,7 +19,7 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=41">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=36">
+  <link rel="stylesheet" href="assets/css/homepage.css?v=37">
   <script src="assets/js/homepage.js?v=12" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
@@ -86,8 +86,8 @@ redirect_from:
       <h2 id="news-heading">News</h2>
       <ul class="news-list" role="list" tabindex="0" aria-labelledby="news-heading">
         <li>
-          <time datetime="2026-12">2026.12</time>
-          <span>The <a href="https://morphi-ai.github.io/world-engine/">MoRA-World project page</a> is live. I’m a <strong>core contributor</strong> to this world model, which turns simulated robot movements into video for training and evaluating robot policies.</span>
+          <time datetime="2026-12-23">2026.12</time>
+          <span>We released the <a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a> <a href="https://arxiv.org/pdf/2612.40964">technical report</a> and <a href="https://github.com/morphi-ai/MoRA-World">code</a> for training and inference. I’m a <strong>core contributor</strong> to the base model.</span>
         </li>
         <li>
           <time datetime="2026-09">2026.09</time>
@@ -131,14 +131,17 @@ redirect_from:
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
       <article class="project-card" aria-labelledby="mora-world-title">
-        <img src="assets/media/projects/mora-world.webp?v=2" alt="A robot gripper lifts the W in MORA WORLD. The caption reads “A world robots can practice in.”" width="1672" height="941" loading="lazy">
+        <a class="project-figure" href="assets/media/projects/mora-world.webp?v=3" aria-label="View MoRA-World Figure 1 at full size">
+          <img src="assets/media/projects/mora-world.webp?v=3" alt="MoRA-World turns simulated robot actions into synchronized head and wrist camera views for teleoperation, policy training, and evaluation." width="1318" height="830" loading="lazy">
+        </a>
         <div>
-          <h3 id="mora-world-title"><a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a></h3>
-          <p class="project-credit">{{ site.author.name }} · <strong>Core Contributor</strong></p>
-          <p>MoRA-World uses simulated geometry to guide a video model that shows what a robot sees as it moves. Robot policies can practice in these generated scenes before they are tested on real hardware.</p>
+          <h3 id="mora-world-title"><a href="https://morphi-ai.github.io/world-engine/">MoRA-World: A World Robots Can Practice In</a></h3>
+          <p class="project-credit">{{ site.author.name }} · <strong>Core Contributor</strong> (Base&nbsp;Model)</p>
+          <p>MoRA-World combines physics simulation and video generation to train and test robot policies. As the robot moves, the model renders synchronized views from its head and wrist cameras.</p>
           <div class="project-links">
+            <a href="https://arxiv.org/pdf/2612.40964">Technical report</a>
+            <a href="https://github.com/morphi-ai/MoRA-World">Code</a>
             <a href="https://morphi-ai.github.io/world-engine/#take">Watch overview</a>
-            <span class="project-status">Technical report and code coming soon.</span>
           </div>
         </div>
       </article>
