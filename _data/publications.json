@@ -145,7 +145,7 @@
       "poster": "mora-world-poster.jpg?v=3",
       "media_alt": "Figure 1. MoRA-World renders synchronized head and wrist camera views from simulated robot actions.",
       "selected": true,
-      "summary": "Our One → Many → Photorealistic (OMP) pipeline turns one demonstration into simulated trials across many layouts. MoRA-World uses photorealistic rendering to generate synchronized head and wrist views for each trial. Across five tasks, policies trained or fine-tuned with OMP data averaged 66% success on real robots, up from 18% for the baselines.",
+      "summary": "MoRA-World combines physics simulation and video generation so robots can practice in environments that respond to their actions. It generates synchronized head and wrist camera views and supports real-time VR teleoperation. Our OMP pipeline uses photorealistic rendering to turn one demonstration into training data across many scene layouts.",
       "click_preview": {
         "label": "MoRA-World",
         "cover": "projects/mora-world.webp?v=3"
