@@ -1,6 +1,41 @@
 (() => {
   const links = [...document.querySelectorAll('.nav-links a')];
   const sections = links.map(link => document.querySelector(link.hash)).filter(Boolean);
+  const filter = document.querySelector('.work-filter');
+  const buttons = [...filter.querySelectorAll('button')];
+  const papers = [...document.querySelectorAll('#work-list .paper')];
+
+  function showWorks(mode) {
+    for (const paper of papers) {
+      paper.hidden = mode === 'selected' && !paper.hasAttribute('data-selected');
+      if (paper.hidden) paper.querySelector('video')?.pause();
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === mode));
+    }
+  }
+
+  function revealLinkedWork() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('.paper')?.hidden) {
+      showWorks('all');
+      target.scrollIntoView();
+    }
+  }
+
+  filter.hidden = false;
+  showWorks('selected');
+  revealLinkedWork();
+  window.addEventListener('hashchange', revealLinkedWork);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      showWorks(button.dataset.filter);
+      if (document.getElementById(location.hash.slice(1))?.closest('.paper')?.hidden) {
+        history.replaceState(null, '', '#publications');
+      }
+    });
+  }
+
   let scheduled = false;
   function updateNavigation() {
     const header = document.querySelector('.masthead').offsetHeight;
