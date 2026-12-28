@@ -145,7 +145,12 @@
       "poster": "mora-world.webp",
       "media_alt": "Figure 1. MoRA-World renders synchronized head and wrist camera views from simulated robot actions.",
       "selected": true,
-      "summary": "MoRA-World turns simulated robot actions into realistic video. Across five tasks, policies trained with our synthetic data achieved 66% success on real robots, up from 18% for the baselines."
+      "summary": "MoRA-World turns simulated robot actions into realistic video. Across five tasks, policies trained with our synthetic data achieved 66% success on real robots, up from 18% for the baselines.",
+      "figure": {
+        "width": 1318,
+        "height": 830,
+        "label": "MoRA-World"
+      }
     },
     {
       "id": "vrgbx",
@@ -193,7 +198,7 @@
       "links": [
         {
           "label": "Paper",
-          "url": "https://arxiv.org/pdf/2512.11799"
+          "url": "https://arxiv.org/abs/2512.11799"
         },
         {
           "label": "Project",
@@ -526,7 +531,7 @@
       "links": [
         {
           "label": "Paper",
-          "url": "https://ieeexplore.ieee.org/abstract/document/11122591"
+          "url": "https://doi.org/10.1109/TPAMI.2025.3597938"
         }
       ],
       "role": "",
@@ -664,11 +669,11 @@
         }
       ],
       "venue": "Preprint 2026",
-      "image": "gpt-policy-complete-clean.jpg",
+      "image": "gpt-policy-figure1.webp",
       "links": [
         {
           "label": "Paper",
-          "url": "https://cheng-haha.github.io/GPT-Policy/paper.pdf?v=20260915-repository-rename"
+          "url": "https://arxiv.org/abs/2609.19138"
         },
         {
           "label": "Project",
@@ -677,17 +682,30 @@
         {
           "label": "Code",
           "url": "https://github.com/cheng-haha/GPT-Policy"
+        },
+        {
+          "label": "Video",
+          "url": "assets/media/publications/gpt-policy-complete-clean.mp4"
+        },
+        {
+          "label": "Twitter",
+          "url": "https://x.com/z_code68632/status/2098397364725895387"
         }
       ],
       "role": "Co-first author",
       "highlight": "",
       "short": "GPT-Policy",
-      "video": "gpt-policy-complete-clean.mp4",
-      "poster": "gpt-policy-complete-clean.jpg",
+      "video": "",
+      "poster": "gpt-policy-figure1.webp",
       "caption": "In-context robot learning",
-      "media_alt": "Complete GPT-Policy demonstration arranging five blocks into the target T shape, accelerated to 60 times real time with a final-state hold.",
+      "media_alt": "GPT-Policy uses human videos, robot actions, goal images, interaction, and past experience to guide a robot on new tasks.",
       "selected": true,
-      "summary": "Across four real-world tasks, showing the agent human video demonstrations raised its average success rate from 10% to 80% without retraining."
+      "summary": "Across four real-world tasks, showing the agent human video demonstrations raised its average success rate from 10% to 80% without retraining.",
+      "figure": {
+        "width": 2388,
+        "height": 1578,
+        "label": "GPT-Policy"
+      }
     },
     {
       "id": "gpt4scene",

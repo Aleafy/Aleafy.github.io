@@ -19,7 +19,7 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=41">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=42">
+  <link rel="stylesheet" href="assets/css/homepage.css?v=43">
   <script src="assets/js/homepage.js?v=15" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
@@ -31,7 +31,7 @@ redirect_from:
     <div class="nav-links">
       <a href="#about-me" aria-current="location">About</a>
       <a href="#news">News</a>
-      <a href="#publications">Works</a>
+      <a href="#publications">Publications</a>
       <a href="#education">Education</a>
       <a href="#internships">Internships</a>
       <a href="#service">Service</a>
@@ -71,7 +71,7 @@ redirect_from:
       <ul class="news-list" role="list" tabindex="0" aria-labelledby="news-heading">
         <li>
           <time datetime="2026-12-23">2026.12</time>
-          <span>We released <a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a>, a world model for robot learning. <a href="https://arxiv.org/abs/2612.40964">Paper</a>&nbsp;·&nbsp;<a href="https://github.com/morphi-ai/MoRA-World">Code</a></span>
+          <span><a href="https://morphi-ai.github.io/world-engine/">MoRA-World</a> turns simulated robot actions into realistic video from head and wrist cameras. We released the <a href="https://arxiv.org/abs/2612.40964">paper</a> and <a href="https://github.com/morphi-ai/MoRA-World">code</a> for training and evaluating robot policies.</span>
         </li>
         <li>
           <time datetime="2026-09">2026.09</time>
@@ -115,13 +115,12 @@ redirect_from:
     <section id="publications" class="section publications-section" aria-labelledby="publications-heading">
       <span id="-publications" class="legacy-anchor" aria-hidden="true"></span>
       <div class="section-heading">
-        <h2 id="publications-heading">Works</h2>
-        <div class="work-filter" role="group" aria-label="Filter works" hidden>
+        <h2 id="publications-heading">Publications</h2>
+        <div class="work-filter" role="group" aria-label="Filter publications" hidden>
           <button type="button" data-filter="all" aria-controls="work-list" aria-pressed="true">All ({{ site.data.publications.papers | size }})</button>
           <button type="button" data-filter="selected" aria-controls="work-list" aria-pressed="false">Selected</button>
         </div>
       </div>
-      <div class="publication-toolbar"><p class="publication-legend"><sup>*</sup> Equal contribution <span aria-hidden="true">·</span> <sup>†</sup> Corresponding author</p><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause previews</button></div>
       <div id="work-list">
         {% for paper in site.data.publications.papers %}
         <article id="paper-{{ paper.id }}" class="paper{% if paper.image == '' %} paper-text-only{% endif %}"{% if paper.selected %} data-selected{% endif %} aria-labelledby="title-{{ paper.id }}">
@@ -129,9 +128,10 @@ redirect_from:
           {% if forloop.first %}<span class="legacy-anchor" id="first-author" aria-hidden="true"></span>{% endif %}
           {% if paper.id == 'gpt4scene' %}<span class="legacy-anchor" id="co-author" aria-hidden="true"></span>{% endif %}
           {% if paper.image != '' %}
-          {% if paper.id == 'mora-world' %}
-          <a class="paper-image project-figure" href="assets/media/projects/{{ paper.poster }}?v=3" aria-label="View MoRA-World Figure 1 at full size">
-            <img src="assets/media/projects/{{ paper.poster }}?v=3" alt="{{ paper.media_alt | escape }}" width="1318" height="830" loading="lazy">
+          {% if paper.figure %}
+          {% assign figure_url = 'assets/media/projects/' | append: paper.poster | append: '?v=3' %}
+          <a class="paper-image project-figure" href="{{ figure_url }}" aria-label="View {{ paper.figure.label }} Figure 1 at full size">
+            <img src="{{ figure_url }}" alt="{{ paper.media_alt | escape }}" width="{{ paper.figure.width }}" height="{{ paper.figure.height }}" loading="lazy">
           </a>
           {% elsif paper.id == 'alpha-clip' %}
           <button type="button" class="paper-image click-preview" aria-label="Play Alpha-CLIP demos" aria-pressed="false" title="Click to play demos">
@@ -151,7 +151,7 @@ redirect_from:
           {% endif %}
           <div class="paper-body">
             <div class="paper-meta">
-              <span class="venue{% if paper.venue contains 'Preprint' or paper.venue contains 'Technical' %} venue-preprint{% endif %}">{{ paper.venue }}</span>
+              <span class="venue{% if paper.venue contains 'Technical Report' %} venue-report{% elsif paper.venue contains 'Preprint' %} venue-preprint{% endif %}">{{ paper.venue }}</span>
               {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
             </div>
             <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
@@ -172,6 +172,7 @@ redirect_from:
         </article>
         {% endfor %}
       </div>
+      <div class="publication-toolbar"><p class="publication-legend"><sup>*</sup> Equal contribution <span aria-hidden="true">·</span> <sup>†</sup> Corresponding author</p><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause previews</button></div>
     </section>
 
     <section id="education" class="section" aria-labelledby="education-heading">
