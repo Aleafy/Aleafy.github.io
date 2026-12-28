@@ -149,12 +149,10 @@ redirect_from:
           {% endif %}
           {% endif %}
           <div class="paper-body">
-            {% unless paper.venue contains 'arXiv' %}
             <div class="paper-meta">
               <span class="venue{% if paper.venue contains 'Technical Report' %} venue-report{% endif %}">{{ paper.venue }}</span>
               {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
             </div>
-            {% endunless %}
             <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
             <p class="authors">
               {%- for author in paper.authors -%}
@@ -167,7 +165,7 @@ redirect_from:
             </p>
             {% if paper.summary %}<p class="paper-summary">{{ paper.summary }}</p>{% endif %}
             <div class="paper-links" aria-label="Links for {{ paper.title | escape }}">
-              {% for link in paper.links %}<a href="{{ link.url }}">{% if link.label == 'Paper' and paper.venue contains 'arXiv' %}{{ paper.venue }}{% else %}{{ link.label }}{% endif %}<span aria-hidden="true"> ↗</span></a>{% endfor %}
+              {% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}<span aria-hidden="true"> ↗</span></a>{% endfor %}
             </div>
           </div>
         </article>
