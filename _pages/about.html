@@ -19,7 +19,7 @@ redirect_from:
   <meta property="og:image" content="https://aleafy.github.io/images/portrait-2026.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/favicon-avatar-round.svg?v=42">
-  <link rel="stylesheet" href="assets/css/homepage.css?v=47">
+  <link rel="stylesheet" href="assets/css/homepage.css?v=48">
   <script src="assets/js/homepage.js?v=16" defer></script>
   <script src="assets/js/scholar.js?v=5" defer></script>
 </head>
@@ -149,10 +149,12 @@ redirect_from:
           {% endif %}
           {% endif %}
           <div class="paper-body">
+            {% unless paper.venue contains 'arXiv' %}
             <div class="paper-meta">
               <span class="venue{% if paper.venue contains 'Technical Report' %} venue-report{% endif %}">{{ paper.venue }}</span>
               {% if paper.highlight != '' %}<span class="highlight">{{ paper.highlight }}</span>{% endif %}
             </div>
+            {% endunless %}
             <h3 id="title-{{ paper.id }}"><a href="{{ paper.links[0].url }}">{% if paper.short != '' %}{{ paper.short }} · {% endif %}{{ paper.title }}</a></h3>
             <p class="authors">
               {%- for author in paper.authors -%}
@@ -165,7 +167,7 @@ redirect_from:
             </p>
             {% if paper.summary %}<p class="paper-summary">{{ paper.summary }}</p>{% endif %}
             <div class="paper-links" aria-label="Links for {{ paper.title | escape }}">
-              {% for link in paper.links %}<a href="{{ link.url }}">{{ link.label }}<span aria-hidden="true"> ↗</span></a>{% endfor %}
+              {% for link in paper.links %}<a href="{{ link.url }}">{% if link.label == 'Paper' and paper.venue contains 'arXiv' %}{{ paper.venue }}{% else %}{{ link.label }}{% endif %}<span aria-hidden="true"> ↗</span></a>{% endfor %}
             </div>
           </div>
         </article>
@@ -186,7 +188,8 @@ redirect_from:
         <div class="experience-body">
           <div class="experience-heading"><h3>Morphi Robot</h3><span class="experience-date">Mar 2026 – Present</span></div>
           <p><strong>Research Intern</strong></p>
-          <p class="experience-detail">World models and in-context learning for robot-use agents&nbsp;(RUA) <span class="experience-projects"><a href="#paper-mora-world">MoRA-World</a> and <a href="https://cheng-haha.github.io/GPT-Policy/">GPT-Policy</a></span></p>
+          <p class="experience-detail">World models, learning, and evaluation for robot-use agents&nbsp;(RUA)
+            <span class="experience-projects"><a href="#paper-mora-world">MoRA-World</a> · <a href="https://cheng-haha.github.io/GPT-Policy/">GPT-Policy</a> · <a href="https://vfishc.github.io/scoper/">SCOPER</a></span></p>
         </div>
       </div>
       <div class="experience-row"><div class="experience-mark institution-logo adobe-mark" aria-hidden="true"><img src="assets/images/institutions/adobe.png" alt="" loading="lazy"></div><div class="experience-body"><div class="experience-heading"><h3>Adobe Research</h3><span class="experience-date">Jun 2025 – Dec 2025</span></div><p><strong>Research Scientist Intern</strong></p><p class="experience-detail">Video generation and editing.</p></div></div>

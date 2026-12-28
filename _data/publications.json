@@ -145,11 +145,11 @@
       "role": "First author",
       "highlight": "",
       "short": "",
-      "video": "mora-world.mp4",
-      "poster": "mora-world-poster.jpg",
+      "video": "mora-world.mp4?v=2",
+      "poster": "mora-world-poster.jpg?v=2",
       "media_alt": "Figure 1. MoRA-World renders synchronized head and wrist camera views from simulated robot actions.",
       "selected": true,
-      "summary": "MoRA-World combines physics simulation and video generation to let robots practice in photorealistic environments that respond to their actions. Our training pipeline turns a single demonstration into many trials across different scene layouts.",
+      "summary": "MoRA-World combines physics simulation and video generation so robots can practice in new scenes. Across five tasks, policies trained or fine-tuned with data from our One → Many → Photorealistic (OMP) pipeline averaged 66% success on real robots, up from 18% for the baselines.",
       "click_preview": {
         "label": "MoRA-World",
         "cover": "projects/mora-world.webp?v=3"
@@ -291,7 +291,7 @@
           "marker": "†"
         }
       ],
-      "venue": "Preprint 2026",
+      "venue": "arXiv 2026",
       "image": "gpt-policy-figure1.webp",
       "links": [
         {
@@ -362,7 +362,7 @@
           "marker": "†"
         }
       ],
-      "venue": "Preprint 2026",
+      "venue": "arXiv 2026",
       "image": "scoper-poster.jpg",
       "links": [
         {
@@ -495,7 +495,7 @@
           "marker": ""
         }
       ],
-      "venue": "Preprint 2025",
+      "venue": "arXiv 2025",
       "image": "relightvid-selected-cases.jpg",
       "links": [
         {
