@@ -327,7 +327,7 @@
       "caption": "In-context robot learning",
       "media_alt": "GPT-Policy uses human videos, robot actions, goal images, interaction, and past experience to guide a robot on new tasks.",
       "selected": true,
-      "summary": "Across four real-world tasks, showing the agent human video demonstrations raised its average success rate from 10% to 80% without retraining.",
+      "summary": "GPT-Policy uses videos of human demonstrations to guide robots through new tasks without retraining the vision-language model.",
       "click_preview": {
         "label": "GPT-Policy",
         "cover": "projects/gpt-policy-figure1.webp?v=3"
