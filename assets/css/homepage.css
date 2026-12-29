@@ -222,36 +222,58 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
 
 /* Internships */
 .internship-timeline {
-  --axis: 112px;
-  --node-y: 12px;
+  container-type: inline-size;
+  --axis: 116px;
+  --inset: 30px;
+  --spacing: 24px;
   list-style: none;
-  padding: 4px 0 0;
+  padding: 6px 0 0;
   margin: 0;
+  display: grid;
+  gap: var(--spacing);
 }
 .internship-timeline li {
+  --node-y: 50%;
   position: relative;
   display: grid;
-  grid-template-columns: var(--axis) 72px minmax(0, 1fr);
-  grid-template-areas: "year logo title" ". logo role" ". logo detail";
-  column-gap: 20px;
-  row-gap: 4px;
-  align-items: start;
+  grid-template-columns: 72px minmax(234px, .87fr) 1.13fr;
+  grid-template-areas: "logo title detail" "logo role detail";
+  gap: 6px 22px;
+  align-items: center;
+  margin-left: calc(var(--axis) + var(--inset));
+  padding: 26px;
+  border: 1px solid #dce4ed;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgb(31 60 96 / 4%);
   break-inside: avoid;
 }
-.internship-timeline li:not(:last-child) { padding-bottom: 32px; }
-/* Each segment runs to the next node, including when the description wraps. */
-.internship-timeline li:not(:last-child)::before,
+.internship-year {
+  position: absolute;
+  right: calc(100% + var(--inset) + 21px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--blue);
+  font: 600 15px/24px var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Join adjacent year markers, even when their heights differ. */
+.internship-timeline li::before,
 .internship-timeline li::after {
   content: "";
   position: absolute;
-  left: var(--axis);
-  top: var(--node-y);
+  left: calc(-1px - var(--inset));
 }
-.internship-timeline li:not(:last-child)::before {
-  height: 100%;
+.internship-timeline li::before {
+  top: -1px;
+  bottom: calc(-1px - var(--spacing));
   border-left: 1px solid #bccfe6;
 }
+.internship-timeline li:first-child::before { top: var(--node-y); }
+.internship-timeline li:last-child::before { bottom: calc(100% - var(--node-y)); }
 .internship-timeline li::after {
+  top: var(--node-y);
   box-sizing: border-box;
   width: 11px;
   height: 11px;
@@ -261,47 +283,83 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   background: white;
   box-shadow: 0 0 0 4px white;
 }
-.internship-timeline li:focus-within::after,
-.internship-timeline li:hover::after {
+.internship-timeline li:is(:focus-within, :hover) {
+  border-color: #b2c9e5;
+  box-shadow: 0 4px 16px rgb(31 60 96 / 8%);
+}
+.internship-timeline li:is(:focus-within, :hover)::after {
   background: var(--blue);
   box-shadow: 0 0 0 4px #e8f0fb;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .internship-timeline li { transition: border-color .18s, box-shadow .18s; }
   .internship-timeline li::after { transition: background-color .18s, box-shadow .18s; }
 }
-.internship-year {
-  grid-area: year;
-  text-align: right;
-  padding-right: 20px;
-  color: var(--blue);
-  font: 600 15px/24px var(--sans);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.internship-timeline .institution-logo { grid-area: logo; margin: 0; }
+.internship-timeline h3 {
+  grid-area: title;
+  align-self: end;
+  font-size: 19px;
+  letter-spacing: -.25px;
 }
-.internship-timeline .institution-logo { grid-area: logo; }
-.internship-timeline h3 { grid-area: title; font-size: 19px; letter-spacing: -.25px; }
-.internship-timeline p { grid-area: role; font-size: 15px; margin: 0; color: #536173; }
+.internship-timeline p { grid-area: role; align-self: start; font-size: 15px; margin: 0; color: #536173; }
 .internship-timeline .experience-detail {
   grid-area: detail;
-  color: var(--muted);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+  padding-left: 26px;
+  color: #5d6c80;
   font-size: 14px;
   text-wrap: pretty;
 }
-@media (max-width: 680px) {
-  .internship-timeline { --axis: 6px; --node-y: 10px; }
+.internship-timeline .experience-projects { margin-top: 6px; }
+@container (750px <= width <= 815px) {
   .internship-timeline li {
-    padding-left: 26px;
-    grid-template-columns: minmax(0, 1fr) 54px;
-    grid-template-areas: "year logo" "title logo" "role role" "detail detail";
-    column-gap: 8px;
+    --inset: 24px;
+    grid-template-columns: 72px 218px 1fr;
+    column-gap: 16px;
+    padding: 22px 18px;
   }
-  .internship-year { text-align: left; padding: 0; font-size: 13px; line-height: 20px; }
+  .internship-timeline h3 { font-size: 18px; }
+  .internship-timeline .experience-detail { padding-left: 18px; }
+  .internship-timeline .experience-projects { font-size: 13px; }
+}
+@container (width < 750px) {
+  .internship-timeline li {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    grid-template-areas: "title logo" "role logo" "detail logo";
+    padding: 22px;
+    gap: 5px 20px;
+  }
+  .internship-timeline .experience-detail { border: 0; padding: 0; }
+}
+@container (max-width: 540px) {
+  .internship-timeline li {
+    --axis: 6px;
+    --inset: 19px;
+    --node-y: 28px;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    grid-template-areas: "year logo" "title logo" "role role" "detail detail";
+    padding: 18px 16px;
+    gap: 5px 8px;
+  }
+  .internship-year {
+    grid-area: year;
+    position: static;
+    transform: none;
+    font-size: 13px;
+    line-height: 20px;
+  }
   .internship-timeline h3 { font-size: 17px; }
   .internship-timeline p { font-size: 14px; }
   .internship-timeline .institution-logo {
     justify-self: end;
+    align-self: start;
     transform-origin: top right;
-    transform: scale(.75);
-    margin: 0 0 -16px;
+    transform: scale(.66);
+    margin-bottom: -21px;
   }
 }
