@@ -219,3 +219,89 @@ main{min-width:0}.section{position:relative;margin-bottom:38px;scroll-margin-top
   .more-authors[hidden] { display: inline !important; }
   #work-list .paper[hidden] { display: grid !important; }
 }
+
+/* Internships */
+.internship-timeline {
+  --axis: 112px;
+  --node-y: 12px;
+  list-style: none;
+  padding: 4px 0 0;
+  margin: 0;
+}
+.internship-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--axis) 72px minmax(0, 1fr);
+  grid-template-areas: "year logo title" ". logo role" ". logo detail";
+  column-gap: 20px;
+  row-gap: 4px;
+  align-items: start;
+  break-inside: avoid;
+}
+.internship-timeline li:not(:last-child) { padding-bottom: 32px; }
+/* Each segment runs to the next node, including when the description wraps. */
+.internship-timeline li:not(:last-child)::before,
+.internship-timeline li::after {
+  content: "";
+  position: absolute;
+  left: var(--axis);
+  top: var(--node-y);
+}
+.internship-timeline li:not(:last-child)::before {
+  height: 100%;
+  border-left: 1px solid #bccfe6;
+}
+.internship-timeline li::after {
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 4px white;
+}
+.internship-timeline li:focus-within::after,
+.internship-timeline li:hover::after {
+  background: var(--blue);
+  box-shadow: 0 0 0 4px #e8f0fb;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .internship-timeline li::after { transition: background-color .18s, box-shadow .18s; }
+}
+.internship-year {
+  grid-area: year;
+  text-align: right;
+  padding-right: 20px;
+  color: var(--blue);
+  font: 600 15px/24px var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.internship-timeline .institution-logo { grid-area: logo; }
+.internship-timeline h3 { grid-area: title; font-size: 19px; letter-spacing: -.25px; }
+.internship-timeline p { grid-area: role; font-size: 15px; margin: 0; color: #536173; }
+.internship-timeline .experience-detail {
+  grid-area: detail;
+  color: var(--muted);
+  font-size: 14px;
+  text-wrap: pretty;
+}
+@media (max-width: 680px) {
+  .internship-timeline { --axis: 6px; --node-y: 10px; }
+  .internship-timeline li {
+    padding-left: 26px;
+    grid-template-columns: minmax(0, 1fr) 54px;
+    grid-template-areas: "year logo" "title logo" "role role" "detail detail";
+    column-gap: 8px;
+  }
+  .internship-year { text-align: left; padding: 0; font-size: 13px; line-height: 20px; }
+  .internship-timeline h3 { font-size: 17px; }
+  .internship-timeline p { font-size: 14px; }
+  .internship-timeline .institution-logo {
+    justify-self: end;
+    transform-origin: top right;
+    transform: scale(.75);
+    margin: 0 0 -16px;
+  }
+}
